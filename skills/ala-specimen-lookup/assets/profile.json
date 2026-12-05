@@ -1,0 +1,52 @@
+{
+  "profile_version": "0.1.0",
+  "profile_checked": "2026-12-05",
+  "institution": {
+    "name": "Queensland Museum",
+    "short_name": "QM",
+    "ala_institution_uid": "in15",
+    "ala_institution_code": "QM"
+  },
+  "filter": "institution_uid:in15",
+  "filter_notes": "On 5 December 2026 institution_uid:in15 returned 915,565 records and institution_code:QM returned 915,680. The 115 extra records carry the code QM but sit in other datasets (ANIC Image Library 48, a Metallesthes revision 44, South Pacific vulnerable marine ecosystems 20) or lack an institution uid (3 in dr344). The uid is used; the lookup reports records from other datasets separately.",
+  "data_resources": [
+    {"uid": "dr344", "name": "Queensland Museum provider for OZCAM"}
+  ],
+  "collections": [
+    {"uid": "co50", "name": "Queensland Museum Entomology"},
+    {"uid": "co148", "name": "Queensland Museum Arachnids"},
+    {"uid": "co201", "name": "Queensland Museum Other Invertebrates"},
+    {"uid": "co153", "name": "Queensland Museum Amphibians and Reptiles"},
+    {"uid": "co147", "name": "Queensland Museum Molluscs"},
+    {"uid": "co200", "name": "Queensland Museum Corals"},
+    {"uid": "co51", "name": "Queensland Museum Fishes"},
+    {"uid": "co135", "name": "Queensland Museum Crustaceans"},
+    {"uid": "co143", "name": "Queensland Museum Protozoans"},
+    {"uid": "co151", "name": "Queensland Museum Birds"},
+    {"uid": "co150", "name": "Queensland Museum Mammals"},
+    {"uid": "co191", "name": "Queensland Museum Porifera"},
+    {"uid": "co334", "name": "Queensland Museum Plants"}
+  ],
+  "registration_numbers": {
+    "examples": ["T3520", "T7107", "S70747", "G1066", "MO79570", "J71262"],
+    "note": "Prefixes repeat across collections on ALA (for example G, S, T and W each appear in more than one collection in a sample taken 5 December 2026), so a lookup searches every collection and reports which one each record is in. Numbers are matched exactly and case matters on ALA (t3520 finds nothing; T3520 finds the record)."
+  },
+  "regions": {
+    "file": "regions.json",
+    "label": "QM collecting region",
+    "version": "1.0",
+    "codes": {"SEQ": "South East Queensland", "SWQ": "South West Queensland", "CQ": "Central Queensland", "CWQ": "Central West Queensland", "NEQ": "North East Queensland", "NWQ": "North West Queensland", "FNQ": "Far North Queensland"},
+    "credit": "Queensland collecting regions, classification version 1.0, by Lily Kumpe (Queensland Museum), simplified to about 200 m"
+  },
+  "state_services": ["qld"],
+  "shared_numbers": {
+    "check_numbers": ["T3520", "T2455", "T3188", "T3283", "T3285"],
+    "note": "Registration numbers known to be shared by more than one specimen in the museum's own database. While ALA shows one record for each, ALA's duplicate fix is not live for this museum.",
+    "duplicate_fix_observed": null
+  },
+  "wording": {
+    "records_word": "databased records",
+    "disclaimer": "This reads public ALA data, not the museum's own database, and records can contain errors. For a loan, a visit or a publication, confirm with the museum.",
+    "museum_database_name": "the museum's collection database"
+  }
+}

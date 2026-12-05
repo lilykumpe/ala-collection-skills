@@ -1,0 +1,129 @@
+# ala-collection-skills
+
+Ask an AI assistant about a museum's natural history collection and get answers from the [Atlas of Living Australia](https://www.ala.org.au) (ALA), with a link to check each one. The first museum covered is the Queensland Museum.
+
+These are four [Agent Skills](https://agentskills.io): folders of instructions and one Python script that Claude, ChatGPT, OpenAI Codex, GitHub Copilot in VS Code and other compatible tools can load. They only read public data. No account, key or server is needed.
+
+**Unofficial.** This project is not made, run or endorsed by the Atlas of Living Australia. It reads ALA's public data and is not the museum's collection database.
+
+Version 0.2.0 (5 December 2026). See [CHANGELOG.md](CHANGELOG.md).
+
+## What you can ask
+
+| Skill | Answers questions like |
+|---|---|
+| `ala-specimen-lookup` | "What is Queensland Museum T7107? Is it a type and who collected it?" |
+| `ala-collection-questions` | "How many Salticidae holotypes does the Queensland Museum have on ALA?" |
+| `ala-place-context` | "What bioregion and protected area is -16.81, 145.63 in?" |
+| `ala-records-map` | "Map the Queensland Museum's dung beetle type specimens from Lamington National Park." |
+
+You don't name the skill: ask the question and the assistant picks the one that fits. More questions to try are in [EXAMPLES.md](EXAMPLES.md).
+
+Every answer ends with a source line: where the data came from, the search in words, a link that opens the same search on ALA's website, when it was retrieved, and when ALA last copied the museum's records.
+
+## What ALA can't tell you
+
+The skills say these things in the answer whenever they apply. They matter more than any single number.
+
+- **Records, not specimens.** A count is of records the museum has entered in its database and shared with ALA. Much of any collection is not yet databased, and databasing has favoured type specimens and some groups. A low count doesn't mean the museum lacks material.
+- **Not up to date.** ALA copies the museum's records from time to time, so recent additions and corrections may be missing.
+- **Names can differ.** ALA checks each name against its own list and may show a different name from the one the museum supplied. The museum's own record may differ from both.
+- **Some locations are blurred on purpose.** Records of sensitive species are shown less precisely, so they can be missing from an area search or placed in the wrong one.
+- **One record per number.** Some registration numbers cover more than one specimen in the museum, but ALA currently shows one record for each.
+- **No coordinates, no map.** Records without coordinates can't appear in an area search or on a map.
+- **Records can be wrong.** Misidentifications, old names and wrong places occur in any collection database. For a loan, a visit or a publication, confirm with the museum.
+- **ALA's website shows fewer records by default.** Its default data-quality filter hides some records. The links these skills give turn that filter off so the page matches the answer.
+
+## Install
+
+Download the ZIPs from the [latest release](https://github.com/lilykumpe/ala-collection-skills/releases/latest), or build them yourself (see "For maintainers"). There is one ZIP per skill and one with all four.
+
+The skills run `scripts/ala.py`, which needs Python 3 (standard library only) and access to these hosts:
+
+- `api.ala.org.au` and `biocache-ws.ala.org.au` (records, name matching)
+- `collections.ala.org.au` (dataset details)
+- `spatial.ala.org.au` (place layers)
+- `services2.arcgis.com` (National Native Title Tribunal registers)
+- `spatial-gis.information.qld.gov.au` (Queensland localities and regional ecosystems)
+
+Where the script can't reach them, the assistant gives you ALA links to open instead, and no figures. ALA refuses some assistants' own web-fetch tools (HTTP 403), so links are the dependable fallback.
+
+The steps below follow each tool's documentation as checked on 5 December 2026. [COMPATIBILITY.md](COMPATIBILITY.md) records which tools have been tested and what happened.
+
+### Claude (claude.ai and the desktop app)
+
+1. Turn on code execution in Settings > Capabilities.
+2. In Customize > Skills, add a skill, choose to upload one, and pick a single-skill ZIP (for example `ala-specimen-lookup-0.2.0.zip`). Repeat for each skill you want, then turn each on.
+3. If your plan lets you choose which websites code execution can reach, add the hosts above. Otherwise expect links rather than figures.
+
+Not yet tested in claude.ai.
+
+### Claude Code
+
+Install as a plug-in from this repository:
+
+```
+/plugin marketplace add lilykumpe/ala-collection-skills
+/plugin install ala-collection-skills@ala-collection-skills
+```
+
+Or copy the four folders in `skills/` to `~/.claude/skills/` (every project) or a project's `.claude/skills/`. Approve the ALA hosts when Claude Code asks. Tested with Claude Code 2.1.201.
+
+### OpenAI Codex
+
+Copy the four folders in `skills/` to `~/.agents/skills/` (every project) or a repository's `.agents/skills/`. Restart Codex if they don't appear. Turn on network access for the hosts above in Codex's sandbox settings. Tested with the Codex CLI 0.171.
+
+### GitHub Copilot in VS Code
+
+Copy the four folders in `skills/` to `~/.copilot/skills/` (every workspace) or a workspace's `.github/skills/`. Python 3 must be installed. Switch Copilot Chat to Agent mode and allow the terminal command when asked. Not yet tested.
+
+### ChatGPT
+
+Skills are offered on some ChatGPT plans (Business, Enterprise, Edu and similar at the time of writing). Choose Skills > Create > Upload from your computer and pick a single-skill ZIP; ChatGPT scans it before it becomes available. Whether ChatGPT's sandbox can reach ALA is untested; expect links rather than figures.
+
+### Other tools
+
+Any tool that reads Agent Skills (a folder with a `SKILL.md`) should load these. Copy the folders where the tool expects skills, and make sure it can run Python 3 with network access to the hosts above.
+
+## Privacy
+
+The script sends your search terms (registration numbers, names, coordinates) to ALA and the other hosts above, and nothing else. It stores nothing, except the CSV and map files you ask for.
+
+## Data and citation
+
+Data returned by ALA keeps the licence its provider set; the Queensland Museum's dataset on ALA is under CC BY 3.0 (checked 5 December 2026). When you publish results, cite ALA and the museum's dataset, as the source line describes.
+
+To cite these skills, use [CITATION.cff](CITATION.cff) (GitHub shows it as "Cite this repository").
+
+## Another museum
+
+The museum is set by a profile: `profiles/<museum>/profile.json` (ALA institution and dataset identifiers, collections, example numbers, wording) and, optionally, a region file. Copy `profiles/qm/`, change the values, and build with `python3 build.py --profile profiles/<museum>`. The state services for place context cover Queensland only.
+
+## For maintainers
+
+```
+src/ala.py               the one script (copied into every skill by build.py)
+src/caveats.md           source line, caveats, fallback modes (shared)
+src/recipes.md           ALA URL templates for when the script can't run (shared)
+src/map_template.html    the map page (records map only)
+src/answer_rules.md      the four rules at the top of every SKILL.md
+src/skills/*/SKILL.md    skill instructions, with {{MUSEUM}}-style placeholders
+profiles/qm/             profile.json and regions.json for the Queensland Museum
+skills/                  built skills: don't edit; run build.py and commit the result
+tests/test_ala.py        offline tests, plus live ALA tests when ALA answers
+```
+
+- Build: `python3 build.py --zip`. It checks each skill against the Agent Skills rules, with claude.ai's 200-character limit on descriptions, and writes the ZIPs to `dist/`.
+- Test: `python3 -m unittest discover tests` (set `ALA_OFFLINE=1` to skip the live tests).
+- Release: update the version in `src/ala.py`, `.claude-plugin/plugin.json` and `CITATION.cff`, add a CHANGELOG entry, build, commit, then tag `v<version>` and push the tag. The GitHub workflow builds the ZIPs and attaches them to a release.
+
+### What ALA does that the script works around (checked 5 December 2026)
+
+- Pages above 100 records return HTTP 503; past record 5,000 ALA returns nothing, silently. The script splits larger requests by decade, then year, then family.
+- Area filters work only on layers ALA has indexed on the records: IBRA 7 (`cl1048`, `cl1049`) and local government areas 2023 (`cl11170`), not IBRA 7.1 or LGA 2025, which were indexed on fewer than 1,000 of the Queensland Museum's 915,565 records.
+- Collector and author searches can't use a leading wildcard; the script uses ALA's tokenised collector field and a prefix match on authorship.
+- Registration numbers match case-sensitively.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+<style>
+  :root { --ink:#1d2421; --muted:#55615c; --paper:#fbfaf6; --line:#d9d5c8; --accent:#8a3b12; --type:#b3261e; --dot:#1f5d50; --focus:#1a5fb4; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { font:15px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:14px 20px 10px; border-bottom:1px solid var(--line); }
+  h1 { font:600 20px/1.25 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; margin:0 0 2px; }
+  .sub { color:var(--muted); font-size:14px; margin:0; }
+  .counts { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 24px; align-items:flex-end; padding:10px 20px; border-bottom:1px solid var(--line); }
+  .controls label { font-size:13px; color:var(--muted); display:block; margin-bottom:3px; }
+  select, input[type=range] { font:inherit; min-height:32px; }
+  select { padding:4px 8px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); }
+  .years { min-width:260px; flex:1; max-width:520px; }
+  .hist { display:flex; align-items:flex-end; height:34px; gap:1px; }
+  .hist span { flex:1; background:#b9c4bf; min-height:1px; }
+  .hist span.on { background:var(--dot); }
+  .range { position:relative; height:30px; }
+  .range input { position:absolute; left:0; right:0; width:100%; pointer-events:none; background:none; -webkit-appearance:none; appearance:none; height:30px; margin:0; }
+  .range input::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--dot); border:2px solid #fff; box-shadow:0 0 0 1px var(--dot); cursor:pointer; }
+  .range input::-moz-range-thumb { pointer-events:auto; width:18px; height:18px; border-radius:50%; background:var(--dot); border:2px solid #fff; cursor:pointer; }
+  .range input::-webkit-slider-runnable-track { height:4px; background:var(--line); }
+  .yearlabel { font-size:13px; }
+  .check { display:flex; gap:6px; align-items:center; font-size:14px; min-height:32px; }
+  .check input { width:18px; height:18px; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  #map { height:66vh; min-height:340px; }
+  .legend { background:rgba(251,250,246,.95); border:1px solid var(--line); border-radius:4px; padding:8px 10px; font-size:12.5px; line-height:1.6; max-width:240px; max-height:40vh; overflow:auto; }
+  .legend summary { cursor:pointer; font-weight:600; min-height:24px; }
+  .legend:not([open]) { padding:4px 10px; }
+  @media (pointer:coarse) { .leaflet-bar a { width:40px !important; height:40px !important; line-height:40px !important; } .controls input[type=checkbox] { width:22px; height:22px; } }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.3); }
+  .legend i.hollow { background:transparent !important; border:2px dashed var(--ink); box-shadow:none; }
+  .leaflet-popup-content { font-size:13px; line-height:1.45; margin:12px 14px; min-width:210px; max-height:260px; overflow:auto; }
+  .leaflet-popup-content h2 { font-size:12px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .rec { padding:6px 0; border-top:1px solid var(--line); }
+  .rec:first-of-type { border-top:0; padding-top:0; }
+  .rec em { font-family:"Iowan Old Style",Georgia,serif; font-size:14px; }
+  .tag { display:inline-block; font-size:11px; padding:0 5px; border-radius:3px; background:var(--type); color:#fff; margin-left:4px; }
+  .gen { display:block; color:var(--accent); }
+  .rec small { color:var(--muted); display:block; }
+  a { color:var(--accent); }
+  main { padding:10px 20px 24px; }
+  details { margin-top:6px; }
+  summary { cursor:pointer; font-weight:600; min-height:32px; padding:6px 0; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  footer { padding:12px 20px 24px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  footer p { margin:0 0 6px; max-width:80ch; }
+  @media (max-width:600px) { header, .controls, main, footer { padding-left:12px; padding-right:12px; } #map { height:58vh; } .years { min-width:0; flex:1 1 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <p class="sub">__SUBTITLE__</p>
+  <p class="counts" id="counts" aria-live="polite"></p>
+</header>
+<div class="controls" role="group" aria-label="Map controls">
+  <div>
+    <label for="colour">Colour by</label>
+    <select id="colour">
+      <option value="type">Type status</option>
+      <option value="fam">Family</option>
+      <option value="col">Collection</option>
+    </select>
+  </div>
+  <div class="years" id="yearbox">
+    <label id="yearlab">Collection year: <span class="yearlabel" id="yearval"></span></label>
+    <div class="hist" id="hist" aria-hidden="true"></div>
+    <div class="range">
+      <input type="range" id="y0" aria-labelledby="yearlab" aria-label="Earliest year">
+      <input type="range" id="y1" aria-labelledby="yearlab" aria-label="Latest year">
+    </div>
+    <label class="check"><input type="checkbox" id="noyear" checked> Include records with no year</label>
+  </div>
+  <label class="check"><input type="checkbox" id="showgen" checked> Show records with generalised locations</label>
+</div>
+<div id="map" role="region" aria-label="Map of records"></div>
+<main>
+  <details id="listbox">
+    <summary>Records as a list (follows the filters above)</summary>
+    <div class="tablewrap"><table><thead><tr><th scope="col">Number</th><th scope="col">Name</th><th scope="col">Type status</th><th scope="col">Family</th><th scope="col">Locality</th><th scope="col">Date</th><th scope="col">Coordinates</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="listnote" class="sub"></p>
+  </details>
+</main>
+<footer>
+  <p><strong>Source:</strong> __SOURCE__</p>
+  <p>Map made __DATE__. These are databased records on the Atlas of Living Australia, not specimens held by __MUSEUM__. Only records with coordinates appear. ALA shows one record for each registration number, and it is updated from the museum's database from time to time, so some records may be missing or out of date.</p>
+  <p>Hollow dashed circles are records whose location ALA has generalised (made less precise) or withheld, usually for sensitive species; they mark the generalised point, not the collecting site. This is a reading of public ALA data, not the museum's collection database.</p>
+  <p>Map data &copy; OpenStreetMap contributors; topography &copy; OpenTopoMap (CC-BY-SA); imagery &copy; Esri.</p>
+</footer>
+<script>
+const P = __POINTS__;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PALETTE = ["#1f5d50","#8a3b12","#3d5a98","#7a4b8c","#b07d12","#2f7f8f","#9c4a5a","#5b6d2a"];
+const OTHER = "#8c8c8c";
+const street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:"&copy; OpenStreetMap contributors"});
+const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {maxZoom:17, attribution:"&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)"});
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:"Imagery &copy; Esri and contributors"});
+const map = L.map("map", {layers:[topo]});
+L.control.layers({"Topographic":topo, "Street":street, "Satellite":sat}, null, {collapsed:true}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const cluster = L.markerClusterGroup({spiderfyOnMaxZoom:true, showCoverageOnHover:false, maxClusterRadius:40});
+map.addLayer(cluster);
+
+const years = P.map(p => p.yr).filter(y => y);
+const yMin = years.length ? Math.min(...years) : null, yMax = years.length ? Math.max(...years) : null;
+const y0 = document.getElementById("y0"), y1 = document.getElementById("y1");
+if (yMin === null) { document.getElementById("yearbox").hidden = true; }
+else { for (const el of [y0, y1]) { el.min = yMin; el.max = yMax; el.step = 1; } y0.value = yMin; y1.value = yMax; }
+
+function categories(key) {
+  const n = new Map();
+  for (const p of P) { const k = key === "type" ? (p.type ? "type" : "other") : (p[key] || "Not supplied"); n.set(k, (n.get(k) || 0) + 1); }
+  if (key === "type") return new Map([["type", "#b3261e"], ["other", "#1f5d50"]]);
+  const top = [...n.entries()].sort((a, b) => b[1] - a[1]).slice(0, PALETTE.length).map(e => e[0]);
+  return new Map(top.map((k, i) => [k, PALETTE[i]]));
+}
+function colourOf(p, key, cats) {
+  if (key === "type") return p.type ? cats.get("type") : cats.get("other");
+  return cats.get(p[key] || "Not supplied") || OTHER;
+}
+function recHtml(r) {
+  const sup = r.sup ? `<small>Supplied by the museum as <em>${esc(r.sup)}</em></small>` : "";
+  const gen = r.gen ? `<span class="gen">Location generalised on ALA${r.unc ? " (about " + esc(Math.round(r.unc / 1000)) + " km)" : ""}</span>` : "";
+  return `<div class="rec"><b>${esc(r.num)}</b>${r.type ? `<span class="tag">${esc(r.type)}</span>` : ""}<br><em>${esc(r.name)}</em>${sup}<small>${esc([r.fam, r.loc, r.date, r.who].filter(Boolean).join(" · "))}</small>${gen}${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">ALA record</a>` : ""}</div>`;
+}
+let legend = null, first = true, legendOpen = !window.matchMedia("(max-width:600px)").matches;
+function draw() {
+  const key = document.getElementById("colour").value;
+  const lo = +y0.value, hi = +y1.value, noyear = document.getElementById("noyear").checked, showgen = document.getElementById("showgen").checked;
+  const a = Math.min(lo, hi), b = Math.max(lo, hi);
+  document.getElementById("yearval").textContent = yMin === null ? "" : `${a} to ${b}`;
+  const keep = P.filter(p => (p.yr ? (p.yr >= a && p.yr <= b) : noyear) && (showgen || !p.gen));
+  const cats = categories(key);
+  const sites = new Map();
+  for (const p of keep) { const k = p.lat.toFixed(5) + "," + p.lon.toFixed(5) + (p.gen ? "g" : ""); if (!sites.has(k)) sites.set(k, []); sites.get(k).push(p); }
+  cluster.clearLayers();
+  const bounds = [];
+  for (const recs of sites.values()) {
+    const {lat, lon} = recs[0], gen = recs[0].gen;
+    const hasType = recs.some(r => r.type);
+    const lead = key === "type" ? (hasType ? recs.find(r => r.type) : recs[0]) : recs[0];
+    const col = colourOf(lead, key, cats);
+    const m = L.circleMarker([lat, lon], {radius: Math.min(6 + Math.sqrt(recs.length), 14), color: gen ? col : "#fff", weight: gen ? 2 : 1.5,
+      dashArray: gen ? "3 3" : null, fillColor: col, fillOpacity: gen ? 0.08 : 0.85});
+    const shown = recs.slice(0, 40).map(recHtml).join("");
+    const more = recs.length > 40 ? `<div class="rec"><small>and ${recs.length - 40} more at this point</small></div>` : "";
+    m.bindPopup(`<h2>${recs.length} record${recs.length > 1 ? "s" : ""} · ${lat.toFixed(4)}, ${lon.toFixed(4)}</h2>${shown}${more}`);
+    cluster.addLayer(m); bounds.push([lat, lon]);
+  }
+  if (first && bounds.length) { map.fitBounds(bounds, {padding:[30, 30], maxZoom:12}); first = false; }
+  else if (first) { map.setView([-25, 134], 4); first = false; }
+  const gens = keep.filter(p => p.gen).length;
+  document.getElementById("counts").textContent = `${keep.length.toLocaleString()} of ${P.length.toLocaleString()} databased records shown, at ${sites.size.toLocaleString()} points` + (gens ? `; ${gens.toLocaleString()} with generalised locations` : "");
+  const hist = document.getElementById("hist");
+  if (yMin !== null) {
+    const span = yMax - yMin + 1, nb = Math.min(60, span), w = span / nb, bins = new Array(nb).fill(0);
+    for (const p of P) if (p.yr) bins[Math.min(nb - 1, Math.floor((p.yr - yMin) / w))]++;
+    const mx = Math.max(...bins, 1);
+    hist.innerHTML = bins.map((c, i) => { const s = yMin + i * w, on = s + w - 1 >= a && s <= b; return `<span class="${on ? "on" : ""}" style="height:${Math.max(2, 100 * c / mx)}%"></span>`; }).join("");
+  }
+  if (legend) legend.remove();
+  legend = L.control({position:"bottomleft"});
+  legend.onAdd = () => {
+    const d = L.DomUtil.create("details", "legend");
+    d.open = legendOpen;
+    d.addEventListener("toggle", () => { legendOpen = d.open; });
+    L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+    let h = key === "type" ? '<i style="background:#b3261e"></i>Point with a type specimen<br><i style="background:#1f5d50"></i>Other points<br>'
+      : [...cats.entries()].map(([k, c]) => `<i style="background:${c}"></i>${esc(k)}<br>`).join("") + (new Set(P.map(p => p[key] || "Not supplied")).size > cats.size ? `<i style="background:${OTHER}"></i>Other<br>` : "");
+    if (P.some(p => p.gen)) h += '<i class="hollow"></i>Generalised location<br>';
+    d.innerHTML = '<summary>Key</summary>' + h + '<span style="color:#55615c">Numbers on circles are groups; zoom in or click to separate them</span>';
+    return d;
+  };
+  legend.addTo(map);
+  const rows = keep.slice(0, 1000).map(r => `<tr><td>${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.num)}</a>` : esc(r.num)}</td><td><em>${esc(r.name)}</em></td><td>${esc(r.type)}</td><td>${esc(r.fam)}</td><td>${esc(r.loc)}</td><td>${esc(r.date)}</td><td>${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}${r.gen ? " (generalised)" : ""}</td></tr>`).join("");
+  document.getElementById("rows").innerHTML = rows;
+  document.getElementById("listnote").textContent = keep.length > 1000 ? `The list shows the first 1,000 of ${keep.length.toLocaleString()} records; the CSV has them all.` : "";
+}
+for (const id of ["colour", "y0", "y1", "noyear", "showgen"]) document.getElementById(id).addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>

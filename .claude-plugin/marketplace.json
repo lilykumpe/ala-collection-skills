@@ -1,0 +1,12 @@
+{
+  "name": "ala-collection-skills",
+  "description": "Agent Skills for a museum's collection as it appears in the Atlas of Living Australia",
+  "owner": { "name": "Lily Kumpe" },
+  "plugins": [
+    {
+      "name": "ala-collection-skills",
+      "source": "./",
+      "description": "Specimen lookups, collection questions, place context and maps for the Queensland Museum's records on ALA. Read-only, no keys."
+    }
+  ]
+}

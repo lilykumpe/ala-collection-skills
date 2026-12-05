@@ -1,0 +1,5 @@
+project-notes/
+dist/
+__pycache__/
+.DS_Store
+archive/

@@ -1,0 +1,74 @@
+# Builds the skills and their ZIPs on every push and pull request, and checks that
+# the committed skills/ folder matches src/ and profiles/. On a version tag (v0.2.0),
+# also attaches the ZIPs to a GitHub release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the skills and ZIPs
+        run: python3 build.py --zip
+
+      - name: Check skills/ matches the sources
+        run: |
+          if ! git diff --exit-code -- skills/; then
+            echo "::error::skills/ is out of date. Run 'python3 build.py' and commit the result."
+            exit 1
+          fi
+
+      - name: Offline tests
+        env:
+          ALA_OFFLINE: "1"
+        run: python3 -m unittest discover tests -v
+
+      - name: Check the version matches the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=$(python3 -c "import re;print(re.search(r'^VERSION = \"([^\"]+)\"', open('src/ala.py').read(), re.M).group(1))")
+          for f in .claude-plugin/plugin.json CITATION.cff; do
+            grep -q "$v" "$f" || { echo "::error::$f does not mention version $v"; exit 1; }
+          done
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "::error::Tag ${GITHUB_REF_NAME} does not match version $v"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skills-zips
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: skills-zips
+          path: dist
+      - name: Attach the ZIPs to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v" " {p=1; next} /^## / && p {exit} p' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "${notes:-See CHANGELOG.md}" \
+            || gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber

@@ -1,0 +1,26 @@
+# Changes
+
+## 0.2.0 (5 December 2026)
+
+Ready for people who have never seen it. Name kept as `ala-collection-skills`; MIT licence.
+
+- Skill descriptions shortened to 200 characters or fewer, the limit for skills uploaded to claude.ai (the Agent Skills standard allows 1,024). The example questions moved into a "When to use" section in each SKILL.md. `build.py` now enforces the 200-character limit.
+- Caveats reworded for readers new to ALA: "ALA copies the museum's records" for the lag; "blurred on purpose" for generalised locations; "records the museum has entered in its database and shared with ALA" for databased records. The disclaimer now says records can contain errors and covers publications. New caveat C8: ALA's website hides some records by default, so a search there shows fewer. The source line reads "Counts are of records on ALA, not specimens held."
+- `caveats.md` asks for ALA's name in full and a few words on each technical term the first time it appears.
+- ZIPs are now the same on every machine (fixed file dates and order) and their files are readable by everyone (0644), since ChatGPT has been reported to refuse skills from ZIPs whose files are not.
+- New: README for first-time users, `EXAMPLES.md`, `LICENSE` (MIT), `CITATION.cff`, `.zenodo.json`, `.claude-plugin/marketplace.json` (install from GitHub in Claude Code), and a GitHub workflow that builds and tests the skills and attaches the ZIPs to a release.
+
+## 0.1.1 (5 December 2026)
+
+Fixes from the first round of compatibility tests (`COMPATIBILITY.md`).
+
+- ALA links now carry `disableAllQualityFilters=true`, so the page shows the same records the script counted (without it, Salticidae holotypes showed 78 against 83).
+- The script returns the finished source line (`source.markdown`), the caveats that apply (`caveats_to_state`) and, after a network error, a `what_next` hint.
+- Every SKILL.md opens with four answer rules (`src/answer_rules.md`): ALA only, with anything else under "Not from ALA"; the caveats; the source line last; what to do on an error.
+- `caveats.md`: a 403 from ALA to the agent's web fetch means going straight to links (mode C).
+- `recipes.md`: website links turn off ALA's default data profile and say how to check it is off.
+- Map: the key is a "Key" button, closed on narrow screens; larger zoom buttons and checkboxes on touch screens.
+
+## 0.1.0 (5 December 2026)
+
+First build, from the design sketch of 5 December 2026. Four skills (specimen lookup, collection questions, place context, records map), one script, the Queensland Museum profile, shared caveats and URL recipes. Tested on macOS against live ALA on 5 December 2026. ALA's duplicate fix was not live (the five check numbers each returned one record).

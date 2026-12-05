@@ -1,0 +1,21 @@
+{
+  "title": "ala-collection-skills: Agent Skills for a museum's collection on the Atlas of Living Australia",
+  "upload_type": "software",
+  "description": "<p>Four Agent Skills that answer questions about one museum's collection as it appears in the Atlas of Living Australia (ALA): specimen lookups by registration number, counts and lists, geographic context for a collecting point, and maps of records from an area. They read public ALA data with a standard-library Python script, need no keys, and state ALA's limits with every answer. The Queensland Museum is the first profile.</p><p>Unofficial; not made or endorsed by ALA. Data returned by ALA keeps the licence its provider set.</p>",
+  "creators": [
+    {
+      "name": "Kumpe, Lily",
+      "affiliation": "Queensland Museum"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Atlas of Living Australia",
+    "natural history collections",
+    "museum specimens",
+    "biodiversity data",
+    "type specimens",
+    "Agent Skills"
+  ]
+}
