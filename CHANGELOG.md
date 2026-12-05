@@ -2,7 +2,11 @@
 
 ## 0.2.0 (5 December 2026)
 
-Ready for people who have never seen it. Name kept as `ala-collection-skills`; MIT licence.
+Ready for people who have never seen it. Published title "ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia"; repository and package name `ala-collection-skills`; MIT licence.
+
+- The README, CITATION.cff, .zenodo.json and plugin.json state that this is independently developed software, not an official product of the Atlas of Living Australia or Queensland Museum, and that Queensland Museum is the author's affiliation only (ROR https://ror.org/035zntx80).
+- README: a note on Darwin Core field names in lists and CSV files.
+- The release workflow refuses a tag while CITATION.cff, .zenodo.json, LICENSE or README.md still holds a placeholder marked PENDING.
 
 - Skill descriptions shortened to 200 characters or fewer, the limit for skills uploaded to claude.ai (the Agent Skills standard allows 1,024). The example questions moved into a "When to use" section in each SKILL.md. `build.py` now enforces the 200-character limit.
 - Caveats reworded for readers new to ALA: "ALA copies the museum's records" for the lag; "blurred on purpose" for generalised locations; "records the museum has entered in its database and shared with ALA" for databased records. The disclaimer now says records can contain errors and covers publications. New caveat C8: ALA's website hides some records by default, so a search there shows fewer. The source line reads "Counts are of records on ALA, not specimens held."

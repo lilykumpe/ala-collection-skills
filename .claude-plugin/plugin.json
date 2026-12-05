@@ -1,10 +1,18 @@
 {
   "name": "ala-collection-skills",
   "version": "0.2.0",
-  "description": "A museum's collection as it appears in the Atlas of Living Australia: specimen lookups, collection questions, place context and maps. Queensland Museum profile. Read-only, no keys. Unofficial; not made or endorsed by ALA.",
-  "author": { "name": "Lily Kumpe" },
+  "description": "Cross-platform AI agent skills for a museum's collection on the Atlas of Living Australia: specimen lookups, collection questions, place context and maps. Queensland Museum profile. Read-only, no keys. Independent; not an official ALA or Queensland Museum product.",
+  "author": {
+    "name": "Lily Kumpe"
+  },
   "homepage": "https://github.com/lilykumpe/ala-collection-skills",
   "repository": "https://github.com/lilykumpe/ala-collection-skills",
   "license": "MIT",
-  "keywords": ["atlas-of-living-australia", "biodiversity", "museum", "natural-history-collections", "agent-skills"]
+  "keywords": [
+    "atlas-of-living-australia",
+    "biodiversity",
+    "museum",
+    "natural-history-collections",
+    "agent-skills"
+  ]
 }

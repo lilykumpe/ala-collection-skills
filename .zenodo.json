@@ -1,8 +1,8 @@
 {
-  "title": "ala-collection-skills: Agent Skills for a museum's collection on the Atlas of Living Australia",
+  "title": "ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia",
   "upload_type": "software",
   "version": "0.2.0",
-  "description": "<p>Four Agent Skills that let AI assistants (Claude, OpenAI Codex, GitHub Copilot, ChatGPT and other tools that read the Agent Skills format) answer questions about a museum's natural history collection from the Atlas of Living Australia (ALA): specimen lookups by registration number; counts and lists by taxon, type status, collector, name author and date; geographic context for a collecting point (bioregion, protected area, drainage, local government area, vegetation, Native Title registers); and maps of records from an area or around a point.</p><p>A Python 3 script using only the standard library reads ALA's public web services without keys. It reports the museum's supplied values beside ALA's processed values, works around ALA's paging limits, and ends every answer with the query, a link that reruns it on ALA's website and the retrieval date. Each answer states the limits of the data: counts are of databased records, not specimens; ALA lags the museum's database; ALA may rematch names; sensitive species' locations are generalised. The Queensland Museum is the first profile; another museum needs its own profile file.</p><p>Independent software, not an official product of the Atlas of Living Australia. We acknowledge the use of the Atlas of Living Australia (https://ror.org/018n2ja79). Data returned by ALA keeps the licence its provider set.</p>",
+  "description": "<p>Four Agent Skills that let AI assistants (Claude, OpenAI Codex, GitHub Copilot, ChatGPT and other tools that read the Agent Skills format) answer questions about a museum's natural history collection from the Atlas of Living Australia (ALA): specimen lookups by registration number; counts and lists by taxon, type status, collector, name author and date; geographic context for a collecting point (bioregion, protected area, drainage, local government area, vegetation, Native Title registers); and maps of records from an area or around a point.</p><p>A Python 3 script using only the standard library reads ALA's public web services without keys. It reports the museum's supplied values beside ALA's processed values, works around ALA's paging limits, and ends every answer with the query, a link that reruns it on ALA's website and the retrieval date. Each answer states the limits of the data: counts are of databased records, not specimens; ALA lags the museum's database; ALA may rematch names; sensitive species' locations are generalised. The Queensland Museum is the first profile; another museum needs its own profile file.</p><p>Independently developed software, not an official product of the Atlas of Living Australia or Queensland Museum. Queensland Museum is the author's professional affiliation (ROR https://ror.org/035zntx80). The project was initiated independently and developed in the author's own time; it is not owned, endorsed or supported by Queensland Museum. We acknowledge the use of the Atlas of Living Australia (https://ror.org/018n2ja79). Data returned by ALA keeps the licence its provider set.</p>",
   "creators": [
     {
       "name": "Kumpe, Lily",
@@ -13,16 +13,19 @@
   "access_right": "open",
   "language": "eng",
   "keywords": [
-    "biodiversity informatics",
+    "Biodiversity informatics",
     "Atlas of Living Australia",
-    "natural history collections",
-    "museum collections",
-    "specimen data",
-    "occurrence records",
-    "type specimens",
+    "Natural history collections",
+    "Specimen data",
+    "Type specimens",
     "Queensland Museum",
     "Agent Skills",
-    "AI agents"
+    "Research software",
+    "Collections informatics",
+    "Biodiversity data",
+    "AI agents",
+    "API integration",
+    "Darwin Core"
   ],
   "related_identifiers": [
     {

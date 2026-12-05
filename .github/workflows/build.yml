@@ -50,6 +50,9 @@ jobs:
             grep -q "$v" "$f" || { echo "::error::$f does not mention version $v"; exit 1; }
           done
           [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "::error::Tag ${GITHUB_REF_NAME} does not match version $v"; exit 1; }
+          if grep -n "PENDING" CITATION.cff .zenodo.json LICENSE README.md; then
+            echo "::error::Placeholders marked PENDING remain; fill them before releasing."; exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         if: matrix.python == '3.12'

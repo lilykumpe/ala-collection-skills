@@ -1,10 +1,12 @@
-# ala-collection-skills
+# ALA Collection Skills
+
+Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia. Repository and package name: `ala-collection-skills`.
 
 Ask an AI assistant about a museum's natural history collection and get answers from the [Atlas of Living Australia](https://www.ala.org.au) (ALA), with a link to check each one. The first museum covered is the Queensland Museum.
 
 These are four [Agent Skills](https://agentskills.io): folders of instructions and one Python script that Claude, ChatGPT, OpenAI Codex, GitHub Copilot in VS Code and other compatible tools can load. They only read public data. No account, key or server is needed.
 
-**Independent software, not an ALA product.** Lily Kumpe develops this project independently. It is not made, run, endorsed or supported by the Atlas of Living Australia or CSIRO, which hosts ALA. It reads ALA's public web services as any visitor can, and it is not the museum's collection database. Report problems with these skills here, not to ALA.
+**Independent software, not an ALA or Queensland Museum product.** Lily Kumpe initiated this project independently and develops it in her own time. It is not made, run, endorsed or supported by the Atlas of Living Australia, by CSIRO, which hosts ALA, or by Queensland Museum. Queensland Museum is the author's professional affiliation ([ROR](https://ror.org/035zntx80)); that affiliation does not mean the museum owns, endorses or supports the project. The skills read ALA's public web services as any visitor can and are not the museum's collection database. Report problems with these skills here, not to ALA or the museum.
 
 Version 0.2.0 (5 December 2026). See [CHANGELOG.md](CHANGELOG.md).
 
@@ -113,6 +115,7 @@ ALA links in answers open `biocache.ala.org.au` with `disableAllQualityFilters=t
 - **Every answer** carries the query, a link to the same search on ALA's website, the retrieval time and the date ALA last loaded the museum's records, so a reader can rerun it.
 - **Place layers** come from ALA's spatial service, the National Native Title Tribunal and Queensland Government spatial services, each named with its version in the answer.
 - **The Queensland Museum collecting regions** (`profiles/qm/regions.json`) are a classification by Lily Kumpe, version 1.0, simplified to about 200 m. They are the only data in this repository; everything else is fetched at the time of the question.
+- **Field names** in lists and CSV files are those ALA returns. Most are Darwin Core terms (`catalogNumber`, `scientificName`, `typeStatus`, `recordedBy`, `eventDate`, `decimalLatitude`, `coordinateUncertaintyInMeters`, `dataGeneralizations` and others); fields prefixed `raw_` hold the values as the museum supplied them, and a few (`sensitive`, `collectionName`) are ALA's own.
 - **Nothing is cached or stored** except the CSV and map files a person asks for.
 
 ## Known limitations

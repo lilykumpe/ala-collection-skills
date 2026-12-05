@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below. To cite data found with it, cite the Atlas of Living Australia and the museum's dataset as well."
 type: software
-title: "ala-collection-skills: Agent Skills for a museum's collection on the Atlas of Living Australia"
+title: "ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia"
 version: 0.2.0
 date-released: 2026-12-05
 license: MIT
@@ -18,22 +18,30 @@ abstract: >-
   retrieval date. Each answer states the limits of the data: records are not
   specimens, ALA lags the museum's database, names may be rematched,
   sensitive locations are generalised. The Queensland Museum is the first
-  profile. Independent software, not an official ALA product.
+  profile. Independently developed software, not an official product of the
+  Atlas of Living Australia or Queensland Museum. Queensland Museum is the
+  author's professional affiliation (ROR https://ror.org/035zntx80); the
+  project was developed in the author's own time and is not owned, endorsed
+  or supported by Queensland Museum.
 authors:
   - given-names: Lily
     family-names: Kumpe
     affiliation: Queensland Museum
+    # orcid: PENDING - Lily will supply her ORCID; add as https://orcid.org/XXXX-XXXX-XXXX-XXXX before release
 keywords:
-  - biodiversity informatics
+  - Biodiversity informatics
   - Atlas of Living Australia
-  - natural history collections
-  - museum collections
-  - specimen data
-  - occurrence records
-  - type specimens
+  - Natural history collections
+  - Specimen data
+  - Type specimens
   - Queensland Museum
   - Agent Skills
+  - Research software
+  - Collections informatics
+  - Biodiversity data
   - AI agents
+  - API integration
+  - Darwin Core
 references:
   - type: article
     title: "The Atlas of Living Australia: History, current state and future directions"
