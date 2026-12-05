@@ -10,7 +10,7 @@ Ready for people who have never seen it. Name kept as `ala-collection-skills`; M
 - ZIPs are now the same on every machine (fixed file dates and order) and their files are readable by everyone (0644), since ChatGPT has been reported to refuse skills from ZIPs whose files are not.
 - README sections on requirements and supported platforms, the services and APIs used, data provenance, known limitations, citing, and acknowledging ALA (ALA's suggested wording and Belbin et al. 2021). A fuller statement that this is independent software, not an ALA product.
 - CITATION.cff and .zenodo.json: fuller description, biodiversity informatics keywords, references to ALA and Belbin et al. 2021. CITATION.cff validated with cffconvert; .zenodo.json against the zenodraft Zenodo metadata schema 0.3.0.
-- The GitHub workflow tests on Python 3.9, 3.12 and 3.13.
+- The GitHub workflow tests on Python 3.10, 3.12 and 3.13.
 - New: README for first-time users, `EXAMPLES.md`, `LICENSE` (MIT), `CITATION.cff`, `.zenodo.json`, `.claude-plugin/marketplace.json` (install from GitHub in Claude Code), and a GitHub workflow that builds and tests the skills and attaches the ZIPs to a release.
 
 ## 0.1.1 (5 December 2026)

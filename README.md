@@ -87,7 +87,7 @@ Any tool that reads Agent Skills (a folder with a `SKILL.md`) should load these.
 
 ## Requirements and supported platforms
 
-- **Python 3**, standard library only: no packages to install. Static analysis (vermin) puts the minimum at Python 3.7; the tests run on Python 3.9, 3.12 and 3.13 on Ubuntu in GitHub Actions, and on 3.12 on macOS.
+- **Python 3**, standard library only: no packages to install. Static analysis (vermin) puts the minimum at Python 3.7; the tests run on Python 3.10, 3.12 and 3.13 on Ubuntu in GitHub Actions, and on 3.12 on macOS.
 - **An agent tool that reads Agent Skills and can run Python with network access.** Tested: Claude Code 2.1.201 and the OpenAI Codex CLI 0.171, on macOS. Install steps are given above for claude.ai, Copilot in VS Code and ChatGPT, which are untested. [COMPATIBILITY.md](COMPATIBILITY.md) has the results.
 - **Network access** to the hosts listed under "Install". Without it the skills give ALA links and no figures.
 - **The map page** (`ala-records-map`) loads the Leaflet library from `unpkg.com` and map tiles from OpenStreetMap and OpenTopoMap when opened, so it needs the internet to display.
