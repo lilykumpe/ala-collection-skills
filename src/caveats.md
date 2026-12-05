@@ -12,7 +12,7 @@ End every answer that reports data with one block, in this order. The script's `
 - Names: write "Name on ALA: *X* (as supplied by the museum: *Y*)" whenever the two differ.
 - Current names: "Name in ALA's name index (AFD taxonomy for animals), retrieved <date>".
 - Place layers: name each layer as the script gives it (for example "IBRA 7 Regions", "Local Government Areas 2023") and its service (ALA spatial; Queensland Government spatial services; National Native Title Tribunal).
-- Museum regions: "<label> from the museum's region file, version <n>".
+- Collecting regions: "<label>, region file version <n>", followed by the region's `credit` from the script (it names the boundary data and its licence).
 - If the script did not run (see "Modes" below), add: "Retrieved through <the tool's web fetch / links for you to open>; the script didn't run here."
 
 ## The caveats

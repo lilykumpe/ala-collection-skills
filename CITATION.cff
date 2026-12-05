@@ -27,7 +27,7 @@ authors:
   - given-names: Lily
     family-names: Kumpe
     affiliation: Queensland Museum
-    # orcid: PENDING - Lily will supply her ORCID; add as https://orcid.org/XXXX-XXXX-XXXX-XXXX before release
+    orcid: "https://orcid.org/0009-0005-4402-691X"
 keywords:
   - Biodiversity informatics
   - Atlas of Living Australia
@@ -59,6 +59,13 @@ references:
     start: e65023
     year: 2021
     doi: 10.3897/BDJ.9.e65023
+  - type: data
+    title: "Local government area boundaries - Queensland"
+    authors:
+      - name: "State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development)"
+    license: CC-BY-4.0
+    url: "https://www.data.qld.gov.au/dataset/local-government-area-boundaries-queensland"
+    notes: "Boundaries of the Queensland collecting regions in profiles/qm/regions.json: whole local government areas combined into seven regions and simplified to about 200 m."
   - type: database
     title: "Atlas of Living Australia"
     authors:

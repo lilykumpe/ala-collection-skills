@@ -417,10 +417,12 @@ def region(lat, lon):
         with open(os.path.join(PROFILE["_dir"], cfg["file"]), encoding="utf-8") as f:
             _regions = json.load(f)["features"]
     label = "%s (region file version %s)" % (cfg["label"], cfg.get("version", "?"))
+    credit = cfg.get("credit")
     for f in _regions:
         if any(_in_ring(lon, lat, p[0]) and not any(_in_ring(lon, lat, h) for h in p[1:]) for p in _polys(f["geometry"])):
             p = f["properties"]
-            return {"code": p["region_code"], "name": p["region_name"], "basis": "inside the region boundary", "source": label}
+            return {"code": p["region_code"], "name": p["region_name"], "basis": "inside the region boundary", "source": label,
+                    "credit": credit}
     best = None
     for f in _regions:
         for poly in _polys(f["geometry"]):
@@ -429,9 +431,9 @@ def region(lat, lon):
                 if best is None or d < best[0]:
                     best = (d, f["properties"])
     if best and best[0] ** 0.5 <= 0.25:
-        return {"code": best[1]["region_code"], "name": best[1]["region_name"], "source": label,
+        return {"code": best[1]["region_code"], "name": best[1]["region_name"], "source": label, "credit": credit,
                 "basis": "outside every boundary; the nearest region is within about 25 km (coast, island or sea). Treat as uncertain."}
-    return {"code": None, "name": None, "basis": "outside the museum's collecting regions", "source": label}
+    return {"code": None, "name": None, "basis": "outside the museum's collecting regions", "source": label, "credit": credit}
 
 
 def arc_point(url, lat, lon):

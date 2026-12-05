@@ -1,0 +1,19 @@
+ALA Collection Skills (ala-collection-skills)
+Copyright (c) 2026 Lily Kumpe. Licensed under the MIT License (see LICENSE).
+
+Third-party data
+
+profiles/qm/regions.json, and its copies in skills/*/assets/regions.json, are
+adapted from "Local government area boundaries - Queensland",
+(c) State of Queensland (Department of Natural Resources and Mines,
+Manufacturing and Regional and Rural Development), licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+Source: https://www.data.qld.gov.au/dataset/local-government-area-boundaries-queensland
+Changes: whole local government areas combined into the seven Queensland
+collecting regions (classification version 1.0, by Lily Kumpe) and
+simplified to about 200 m.
+
+The skills read data from the Atlas of Living Australia and other web
+services at the time of each question. That data is not part of this
+software and keeps the licence its provider set.

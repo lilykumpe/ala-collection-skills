@@ -6,6 +6,8 @@ Ready for people who have never seen it. Published title "ALA Collection Skills:
 
 - The README, CITATION.cff, .zenodo.json and plugin.json state that this is independently developed software, not an official product of the Atlas of Living Australia or Queensland Museum, and that Queensland Museum is the author's affiliation only (ROR https://ror.org/035zntx80).
 - README: a note on Darwin Core field names in lists and CSV files.
+- The Queensland collecting regions now carry their provenance: each region is a set of whole local government areas from "Local government area boundaries - Queensland" (© State of Queensland, CC BY 4.0). The attribution is in `regions.json`, `profile.json`, the new `NOTICE`, the README, CITATION.cff and .zenodo.json, and the script returns it (`credit`) with every collecting region. The region geometry is unchanged.
+- ORCID added for the author.
 - The release workflow refuses a tag while CITATION.cff, .zenodo.json, LICENSE or README.md still holds a placeholder marked PENDING.
 
 - Skill descriptions shortened to 200 characters or fewer, the limit for skills uploaded to claude.ai (the Agent Skills standard allows 1,024). The example questions moved into a "When to use" section in each SKILL.md. `build.py` now enforces the 200-character limit.

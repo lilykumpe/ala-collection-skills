@@ -114,7 +114,7 @@ ALA links in answers open `biocache.ala.org.au` with `disableAllQualityFilters=t
 - **Records** come from the museum's own collection database, which the museum shares with ALA (for the Queensland Museum, the dataset "Queensland Museum provider for OZCAM", `dr344`). ALA then processes them: it matches names to its taxonomy, checks coordinates and attaches spatial layers. The script reports both what the museum supplied (`raw_` fields) and ALA's processed values, and says when they differ.
 - **Every answer** carries the query, a link to the same search on ALA's website, the retrieval time and the date ALA last loaded the museum's records, so a reader can rerun it.
 - **Place layers** come from ALA's spatial service, the National Native Title Tribunal and Queensland Government spatial services, each named with its version in the answer.
-- **The Queensland Museum collecting regions** (`profiles/qm/regions.json`) are a classification by Lily Kumpe, version 1.0, simplified to about 200 m. They are the only data in this repository; everything else is fetched at the time of the question.
+- **The Queensland collecting regions** (`profiles/qm/regions.json`) are a seven-region classification by Lily Kumpe, version 1.0, matching the region codes in the Queensland Museum's collection records. Each region is a set of whole local government areas, with boundaries from "Local government area boundaries - Queensland" (© State of Queensland, CC BY 4.0), simplified to about 200 m. They are the only data stored in this repository; everything else is fetched at the time of the question.
 - **Field names** in lists and CSV files are those ALA returns. Most are Darwin Core terms (`catalogNumber`, `scientificName`, `typeStatus`, `recordedBy`, `eventDate`, `decimalLatitude`, `coordinateUncertaintyInMeters`, `dataGeneralizations` and others); fields prefixed `raw_` hold the values as the museum supplied them, and a few (`sensitive`, `collectionName`) are ALA's own.
 - **Nothing is cached or stored** except the CSV and map files a person asks for.
 
@@ -177,4 +177,6 @@ tests/test_ala.py        offline tests, plus live ALA tests when ALA answers
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT, © 2026 Lily Kumpe. See [LICENSE](LICENSE).
+
+`profiles/qm/regions.json` (and its copies in `skills/*/assets/`) is adapted from "Local government area boundaries - Queensland", © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and available from the [Queensland Government open data portal](https://www.data.qld.gov.au/dataset/local-government-area-boundaries-queensland). Changes: whole local government areas combined into seven regions and simplified to about 200 m. Keep this attribution when you redistribute the file. The same notice is in the file itself and in [NOTICE](NOTICE).

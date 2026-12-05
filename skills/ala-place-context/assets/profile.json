@@ -36,7 +36,8 @@
     "label": "QM collecting region",
     "version": "1.0",
     "codes": {"SEQ": "South East Queensland", "SWQ": "South West Queensland", "CQ": "Central Queensland", "CWQ": "Central West Queensland", "NEQ": "North East Queensland", "NWQ": "North West Queensland", "FNQ": "Far North Queensland"},
-    "credit": "Queensland collecting regions, classification version 1.0, by Lily Kumpe (Queensland Museum), simplified to about 200 m"
+    "credit": "Queensland collecting regions, classification version 1.0, by Lily Kumpe: seven regions, each a set of whole local government areas, simplified to about 200 m. Boundaries from Local government area boundaries - Queensland, © State of Queensland, CC BY 4.0.",
+    "attribution": "Contains data from \"Local government area boundaries - Queensland\", © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.data.qld.gov.au/dataset/local-government-area-boundaries-queensland. Changed: whole local government areas combined into seven regions and simplified to about 200 m."
   },
   "state_services": ["qld"],
   "shared_numbers": {
