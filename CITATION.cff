@@ -1,33 +1,61 @@
 cff-version: 1.2.0
-message: "If you use these skills, please cite them as below. Cite the Atlas of Living Australia and the museum's dataset for the data itself."
+message: "If you use this software, please cite it as below. To cite data found with it, cite the Atlas of Living Australia and the museum's dataset as well."
 type: software
 title: "ala-collection-skills: Agent Skills for a museum's collection on the Atlas of Living Australia"
 version: 0.2.0
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/lilykumpe/ala-collection-skills"
+url: "https://github.com/lilykumpe/ala-collection-skills"
 abstract: >-
-  Four Agent Skills that answer questions about one museum's collection as it
-  appears in the Atlas of Living Australia (ALA): specimen lookups by
-  registration number, counts and lists, geographic context for a collecting
-  point, and maps of records from an area. They read public ALA data with a
-  standard-library Python script, need no keys, and state ALA's limits with
-  every answer. The Queensland Museum is the first profile. Unofficial; not
-  made or endorsed by ALA.
+  Four Agent Skills that let AI assistants answer questions about a museum's
+  natural history collection from the Atlas of Living Australia (ALA):
+  specimen lookups by registration number, counts and lists, geographic
+  context for a collecting point, and maps of records from an area. A
+  standard-library Python script reads ALA's public web services without
+  keys, reports the museum's supplied values beside ALA's processed values,
+  and ends every answer with the query, a link to rerun it on ALA and the
+  retrieval date. Each answer states the limits of the data: records are not
+  specimens, ALA lags the museum's database, names may be rematched,
+  sensitive locations are generalised. The Queensland Museum is the first
+  profile. Independent software, not an official ALA product.
 authors:
   - given-names: Lily
     family-names: Kumpe
     affiliation: Queensland Museum
 keywords:
+  - biodiversity informatics
   - Atlas of Living Australia
   - natural history collections
-  - museum specimens
-  - biodiversity data
+  - museum collections
+  - specimen data
+  - occurrence records
   - type specimens
+  - Queensland Museum
   - Agent Skills
+  - AI agents
 references:
+  - type: article
+    title: "The Atlas of Living Australia: History, current state and future directions"
+    authors:
+      - family-names: Belbin
+        given-names: Lee
+      - family-names: Wallis
+        given-names: Elycia
+      - family-names: Hobern
+        given-names: Donald
+      - family-names: Zerger
+        given-names: Andre
+    journal: Biodiversity Data Journal
+    volume: 9
+    start: e65023
+    year: 2021
+    doi: 10.3897/BDJ.9.e65023
   - type: database
     title: "Atlas of Living Australia"
     authors:
       - name: "Atlas of Living Australia"
     url: "https://www.ala.org.au"
+    identifiers:
+      - type: url
+        value: "https://ror.org/018n2ja79"

@@ -1,7 +1,8 @@
 {
   "title": "ala-collection-skills: Agent Skills for a museum's collection on the Atlas of Living Australia",
   "upload_type": "software",
-  "description": "<p>Four Agent Skills that answer questions about one museum's collection as it appears in the Atlas of Living Australia (ALA): specimen lookups by registration number, counts and lists, geographic context for a collecting point, and maps of records from an area. They read public ALA data with a standard-library Python script, need no keys, and state ALA's limits with every answer. The Queensland Museum is the first profile.</p><p>Unofficial; not made or endorsed by ALA. Data returned by ALA keeps the licence its provider set.</p>",
+  "version": "0.2.0",
+  "description": "<p>Four Agent Skills that let AI assistants (Claude, OpenAI Codex, GitHub Copilot, ChatGPT and other tools that read the Agent Skills format) answer questions about a museum's natural history collection from the Atlas of Living Australia (ALA): specimen lookups by registration number; counts and lists by taxon, type status, collector, name author and date; geographic context for a collecting point (bioregion, protected area, drainage, local government area, vegetation, Native Title registers); and maps of records from an area or around a point.</p><p>A Python 3 script using only the standard library reads ALA's public web services without keys. It reports the museum's supplied values beside ALA's processed values, works around ALA's paging limits, and ends every answer with the query, a link that reruns it on ALA's website and the retrieval date. Each answer states the limits of the data: counts are of databased records, not specimens; ALA lags the museum's database; ALA may rematch names; sensitive species' locations are generalised. The Queensland Museum is the first profile; another museum needs its own profile file.</p><p>Independent software, not an official product of the Atlas of Living Australia. We acknowledge the use of the Atlas of Living Australia (https://ror.org/018n2ja79). Data returned by ALA keeps the licence its provider set.</p>",
   "creators": [
     {
       "name": "Kumpe, Lily",
@@ -10,12 +11,34 @@
   ],
   "license": "MIT",
   "access_right": "open",
+  "language": "eng",
   "keywords": [
+    "biodiversity informatics",
     "Atlas of Living Australia",
     "natural history collections",
-    "museum specimens",
-    "biodiversity data",
+    "museum collections",
+    "specimen data",
+    "occurrence records",
     "type specimens",
-    "Agent Skills"
-  ]
+    "Queensland Museum",
+    "Agent Skills",
+    "AI agents"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3897/BDJ.9.e65023",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://ror.org/018n2ja79",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "Belbin L, Wallis E, Hobern D, Zerger A (2021) The Atlas of Living Australia: History, current state and future directions. Biodiversity Data Journal 9: e65023. https://doi.org/10.3897/BDJ.9.e65023"
+  ],
+  "notes": "The Atlas of Living Australia is made possible by contributions from its partners. It is supported by the Australian Government's National Collaborative Research Infrastructure Strategy (NCRIS) and is hosted by CSIRO."
 }

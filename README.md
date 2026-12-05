@@ -4,7 +4,7 @@ Ask an AI assistant about a museum's natural history collection and get answers 
 
 These are four [Agent Skills](https://agentskills.io): folders of instructions and one Python script that Claude, ChatGPT, OpenAI Codex, GitHub Copilot in VS Code and other compatible tools can load. They only read public data. No account, key or server is needed.
 
-**Unofficial.** This project is not made, run or endorsed by the Atlas of Living Australia. It reads ALA's public data and is not the museum's collection database.
+**Independent software, not an ALA product.** Lily Kumpe develops this project independently. It is not made, run, endorsed or supported by the Atlas of Living Australia or CSIRO, which hosts ALA. It reads ALA's public web services as any visitor can, and it is not the museum's collection database. Report problems with these skills here, not to ALA.
 
 Version 0.2.0 (5 December 2026). See [CHANGELOG.md](CHANGELOG.md).
 
@@ -85,15 +85,63 @@ Skills are offered on some ChatGPT plans (Business, Enterprise, Edu and similar 
 
 Any tool that reads Agent Skills (a folder with a `SKILL.md`) should load these. Copy the folders where the tool expects skills, and make sure it can run Python 3 with network access to the hosts above.
 
+## Requirements and supported platforms
+
+- **Python 3**, standard library only: no packages to install. Static analysis (vermin) puts the minimum at Python 3.7; the tests run on Python 3.9, 3.12 and 3.13 on Ubuntu in GitHub Actions, and on 3.12 on macOS.
+- **An agent tool that reads Agent Skills and can run Python with network access.** Tested: Claude Code 2.1.201 and the OpenAI Codex CLI 0.171, on macOS. Install steps are given above for claude.ai, Copilot in VS Code and ChatGPT, which are untested. [COMPATIBILITY.md](COMPATIBILITY.md) has the results.
+- **Network access** to the hosts listed under "Install". Without it the skills give ALA links and no figures.
+- **The map page** (`ala-records-map`) loads the Leaflet library from `unpkg.com` and map tiles from OpenStreetMap and OpenTopoMap when opened, so it needs the internet to display.
+
+## Services and APIs used
+
+The script only reads. It makes HTTPS GET requests without keys or accounts, identifies itself as `ala-collection-skills/<version>`, asks for at most 100 records a page, and sends nothing but the search terms.
+
+| Service | Endpoint | Used for |
+|---|---|---|
+| ALA occurrence search (biocache) | `api.ala.org.au/occurrences/occurrences/search`, fallback `biocache-ws.ala.org.au/ws/occurrences/search` | Records, counts, groups, areas, radius searches, last load date |
+| ALA name matching | `api.ala.org.au/namematching/api/search` | Current name and authorship (AFD taxonomy for animals) |
+| ALA collectory | `collections.ala.org.au/ws/dataResource/` | Dataset details: data currency, licence |
+| ALA spatial | `spatial.ala.org.au/ws/intersect/` | Bioregion, protected area, drainage, council area, vegetation at a point |
+| National Native Title Tribunal (ArcGIS) | `services2.arcgis.com/.../NNTT_Custodial_AGOL/FeatureServer` | Native Title determinations, claims and applications at a point |
+| Queensland Government spatial services | `spatial-gis.information.qld.gov.au/arcgis/rest/services/` | Queensland locality and regional ecosystem at a point |
+
+ALA links in answers open `biocache.ala.org.au` with `disableAllQualityFilters=true`. `src/recipes.md` documents each request.
+
+## Data provenance
+
+- **Records** come from the museum's own collection database, which the museum shares with ALA (for the Queensland Museum, the dataset "Queensland Museum provider for OZCAM", `dr344`). ALA then processes them: it matches names to its taxonomy, checks coordinates and attaches spatial layers. The script reports both what the museum supplied (`raw_` fields) and ALA's processed values, and says when they differ.
+- **Every answer** carries the query, a link to the same search on ALA's website, the retrieval time and the date ALA last loaded the museum's records, so a reader can rerun it.
+- **Place layers** come from ALA's spatial service, the National Native Title Tribunal and Queensland Government spatial services, each named with its version in the answer.
+- **The Queensland Museum collecting regions** (`profiles/qm/regions.json`) are a classification by Lily Kumpe, version 1.0, simplified to about 200 m. They are the only data in this repository; everything else is fetched at the time of the question.
+- **Nothing is cached or stored** except the CSV and map files a person asks for.
+
+## Known limitations
+
+- The limits of ALA's data listed under "What ALA can't tell you" apply to every answer.
+- Only one museum profile exists (Queensland Museum). The state services in place context cover Queensland only.
+- ALA returns nothing past record 5,000 in a search. The script splits larger lists by decade, year and family, but lists of tens of thousands of records are slow and maps of them are crowded.
+- Searches by collector or name author are approximate: collector matches a surname anywhere in the collector field; author matches names that begin with the author, so a second-named co-author is missed.
+- ALA refuses some AI tools' own web fetch (HTTP 403), so when the script can't run, the skills give links, not figures.
+- Changes to ALA's web services can break the script. The live tests check behaviour against ALA; run them before relying on a new release.
+- claude.ai, ChatGPT and Copilot in VS Code are untested.
+
 ## Privacy
 
-The script sends your search terms (registration numbers, names, coordinates) to ALA and the other hosts above, and nothing else. It stores nothing, except the CSV and map files you ask for.
+The script sends your search terms (registration numbers, names, coordinates) to ALA and the other services above, and nothing else. It stores nothing, except the CSV and map files you ask for. The agent tool you use has its own privacy terms.
 
-## Data and citation
+## Citing
 
-Data returned by ALA keeps the licence its provider set; the Queensland Museum's dataset on ALA is under CC BY 3.0 (checked 5 December 2026). When you publish results, cite ALA and the museum's dataset, as the source line describes.
+To cite these skills, use [CITATION.cff](CITATION.cff); GitHub shows it as "Cite this repository". Cite the version you used.
 
-To cite these skills, use [CITATION.cff](CITATION.cff) (GitHub shows it as "Cite this repository").
+When you publish results found with these skills, also cite the data: ALA and the museum's dataset, with the query and retrieval date from the answer's source line. Data returned by ALA keeps the licence its provider set; the Queensland Museum's dataset on ALA is under CC BY 3.0 (checked 5 December 2026).
+
+## Acknowledgement
+
+These skills depend on the Atlas of Living Australia, which supplies the records, name matching and spatial layers. ALA asks users to acknowledge it as follows:
+
+> We acknowledge the use of the Atlas of Living Australia, (https://ror.org/018n2ja79). The Atlas of Living Australia is made possible by contributions from its partners. It is supported by the Australian Government's National Collaborative Research Infrastructure Strategy (NCRIS) and is hosted by CSIRO.
+
+For ALA itself, cite: Belbin L, Wallis E, Hobern D, Zerger A (2021) The Atlas of Living Australia: History, current state and future directions. *Biodiversity Data Journal* 9: e65023. https://doi.org/10.3897/BDJ.9.e65023
 
 ## Another museum
 
