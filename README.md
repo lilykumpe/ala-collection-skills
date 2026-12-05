@@ -23,7 +23,7 @@ Every answer ends with a source line: where the data came from, the search in wo
 
 ## What ALA can't tell you
 
-The skills say these things in the answer whenever they apply. They matter more than any single number.
+The skills say these things in the answer whenever they apply.
 
 - **Records, not specimens.** A count is of records the museum has entered in its database and shared with ALA. Much of any collection is not yet databased, and databasing has favoured type specimens and some groups. A low count doesn't mean the museum lacks material.
 - **Not up to date.** ALA copies the museum's records from time to time, so recent additions and corrections may be missing.
