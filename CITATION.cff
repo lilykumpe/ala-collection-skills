@@ -4,6 +4,14 @@ type: software
 title: "ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia"
 version: 0.2.0
 date-released: 2026-12-05
+doi: 10.5281/zenodo.24852453
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24852453
+    description: "Version 0.2.0"
+  - type: doi
+    value: 10.5281/zenodo.24852452
+    description: "All versions (concept DOI)"
 license: MIT
 repository-code: "https://github.com/lilykumpe/ala-collection-skills"
 url: "https://github.com/lilykumpe/ala-collection-skills"

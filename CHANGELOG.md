@@ -1,6 +1,12 @@
 # Changes
 
+## Unreleased
+
+- README: Zenodo DOI badge and how to cite. CITATION.cff: the version DOI (10.5281/zenodo.24852453) and concept DOI (10.5281/zenodo.24852452).
+
 ## 0.2.0 (5 December 2026)
+
+Released 5 December 2026: https://github.com/lilykumpe/ala-collection-skills/releases/tag/v0.2.0, archived as https://doi.org/10.5281/zenodo.24852453.
 
 Ready for people who have never seen it. Published title "ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia"; repository and package name `ala-collection-skills`; MIT licence.
 

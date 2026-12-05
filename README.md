@@ -1,5 +1,7 @@
 # ALA Collection Skills
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24852452.svg)](https://doi.org/10.5281/zenodo.24852452)
+
 Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia. Repository and package name: `ala-collection-skills`.
 
 Ask an AI assistant about a museum's natural history collection and get answers from the [Atlas of Living Australia](https://www.ala.org.au) (ALA), with a link to check each one. The first museum covered is the Queensland Museum.
@@ -134,7 +136,16 @@ The script sends your search terms (registration numbers, names, coordinates) to
 
 ## Citing
 
-To cite these skills, use [CITATION.cff](CITATION.cff); GitHub shows it as "Cite this repository". Cite the version you used.
+The software is archived on Zenodo. Cite the version you used:
+
+> Kumpe, L. (2026). *ALA Collection Skills: Cross-platform AI agent skills for accessing natural history collections through the Atlas of Living Australia* (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24852453
+
+| DOI | Points to |
+|---|---|
+| [10.5281/zenodo.24852453](https://doi.org/10.5281/zenodo.24852453) | Version 0.2.0 only. Use this in a paper, so readers get the exact code you used. |
+| [10.5281/zenodo.24852452](https://doi.org/10.5281/zenodo.24852452) | All versions; always resolves to the latest. Use this to refer to the project as a whole. |
+
+[CITATION.cff](CITATION.cff) holds the same details; GitHub's "Cite this repository" button gives them in APA and BibTeX. The [Zenodo record](https://zenodo.org/records/24852453) offers other formats.
 
 When you publish results found with these skills, also cite the data: ALA and the museum's dataset, with the query and retrieval date from the answer's source line. Data returned by ALA keeps the licence its provider set; the Queensland Museum's dataset on ALA is under CC BY 3.0 (checked 5 December 2026).
 
